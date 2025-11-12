@@ -45,11 +45,9 @@ const getProjects = async (req: Request, res: Response) => {
   try {
     const { userId } = req.params;
 
-    // Find all unique project IDs where the user is assigned a task
     const assignedTasks = await Task.find({ assignedTo: userId, isDeleted: false }, 'projectId');
     const assignedProjectIds = assignedTasks.map(task => task.projectId);
 
-    // Find projects where the user is the creator OR assigned a task
     const projects = await Project.find({
       isDeleted: false,
       $or: [
@@ -57,7 +55,7 @@ const getProjects = async (req: Request, res: Response) => {
         { _id: { $in: assignedProjectIds } }
       ]
     })
-      .populate('createdBy', 'username'); // Populate createdBy with username
+      .populate('createdBy', 'username'); 
 
     return res.status(200).json({
       success: true,
@@ -77,7 +75,7 @@ const getProjectById = async (req: Request, res: Response) => {
   try {
     const { projectId } = req.params;
     const project = await Project.findOne({ _id: projectId, isDeleted: false })
-      .populate('createdBy', 'username'); // Populate createdBy with username
+      .populate('createdBy', 'username'); 
 
     if (!project) {
       return res.status(404).json({

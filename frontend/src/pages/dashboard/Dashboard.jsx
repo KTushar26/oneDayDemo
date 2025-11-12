@@ -156,7 +156,7 @@ const Dashboard = () => {
       <CssBaseline />
       <AppBar
         position="fixed"
-        elevation={0} // Removed elevation for a simpler look
+        elevation={0} 
         sx={{
           zIndex: (theme) => theme.zIndex.drawer + 1,
           width: `calc(100% - ${drawerWidth}px)`,
@@ -184,8 +184,8 @@ const Dashboard = () => {
         component="main"
         sx={{
           flexGrow: 1,
-          p: 3,
-          marginTop: (theme) => `${theme.mixins.toolbar.minHeight}px`,
+          p: 2,
+          marginTop: 8
         }}
       >
         <DashboardContent

@@ -66,7 +66,6 @@ const Register = () => {
       }
     }
 
-    // Username validation
     if (username && username.trim() !== "") {
       const usernameRegex = regexRules.user.username;
       if (!usernameRegex.test(username.trim())) {
@@ -75,7 +74,6 @@ const Register = () => {
       }
     }
 
-    // Email regex validation
     if (email && email.trim() !== "") {
       const emailRegex = regexRules.user.email;
       if (!emailRegex.test(email.trim())) {
@@ -83,7 +81,6 @@ const Register = () => {
       }
     }
 
-    // Password validation
     if (password && password.trim() !== "") {
       const passwordRegex = regexRules.user.password;
       if (!passwordRegex.test(password.trim())) {
@@ -107,7 +104,7 @@ const Register = () => {
       setSnackbarMessage(message);
       setSnackbarSeverity("success");
       setSnackbarOpen(true);
-      setTimeout(() => navigate("/login"), 2000); // Navigate after showing success
+      setTimeout(() => navigate("/login"), 500);
     } else {
       setSnackbarMessage(message || "Registration failed");
       setSnackbarSeverity("error");

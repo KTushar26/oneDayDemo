@@ -45,14 +45,12 @@ const Login = () => {
       });
     }
 
-
     if (field === "email") setEmail(value);
     if (field === "password") setPassword(value);
   };
 
   const validateFields = () => {
     const errors = {};
-
 
     for (const { key, label } of REQUIRED_FIELDS) {
       const value = key === "email" ? email : password;
@@ -86,10 +84,9 @@ const Login = () => {
       setIsPreparingData(true);
       const response = await loginUser(email, password);
       if (response.success) {
-
         login(response.data.result);
 
-        window.location.href = '/';
+        window.location.href = "/";
       } else {
         setSnackbarMessage(response.message);
         setSnackbarSeverity("error");

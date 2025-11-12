@@ -47,8 +47,8 @@ const getTasks = async (req: Request, res: Response) => {
   try {
     const { projectId } = req.params;
     const tasks = await Task.find({ projectId, isDeleted: false })
-      .populate('projectId', 'projectName') // Populate project name
-      .populate('assignedTo', 'username'); // Populate assigned user's username
+      .populate('projectId', 'projectName') 
+      .populate('assignedTo', 'username'); 
 
     return res.status(200).json({
       success: true,
@@ -72,7 +72,7 @@ const getTasksByUser = async (req: Request, res: Response) => {
     const skip = (page - 1) * limit;
 
     const tasks = await Task.find({ assignedTo: userId, isDeleted: false })
-      .sort({ createdAt: -1 }) // Sort by most recent
+      .sort({ createdAt: -1 }) 
       .skip(skip)
       .limit(limit)
       .populate('projectId', 'projectName')
@@ -103,8 +103,8 @@ const getTaskById = async (req: Request, res: Response) => {
   try {
     const { taskId } = req.params;
     const task = await Task.findOne({ _id: taskId, isDeleted: false })
-      .populate('projectId', 'projectName') // Populate project name
-      .populate('assignedTo', 'username'); // Populate assigned user's username
+      .populate('projectId', 'projectName') 
+      .populate('assignedTo', 'username'); 
 
     if (!task) {
       return res.status(404).json({

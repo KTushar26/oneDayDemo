@@ -97,8 +97,6 @@ const getDefaultProject = async (req: Request, res: Response) => {
       .limit(1);
 
     if (!recentTask) {
-      // If no tasks, we can't determine a default project.
-      // The frontend will have to handle this case (e.g., show an empty state).
       return res.status(200).json({
         success: true,
         message: "No recent tasks found for user.",

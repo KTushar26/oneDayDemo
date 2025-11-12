@@ -46,8 +46,8 @@ const Sidebar = ({
         [`& .MuiDrawer-paper`]: {
           width: drawerWidth,
           boxSizing: "border-box",
-          backgroundColor: "#42a5f5", // Lighter blue background
-          color: "#FFFFFF", // White text color for the entire drawer
+          backgroundColor: "#42a5f5", 
+          color: "#FFFFFF", 
         },
       }}
     >
@@ -56,20 +56,19 @@ const Sidebar = ({
           display: "flex",
           alignItems: "center",
           justifyContent: "flex-start",
-          padding: (theme) => theme.spacing(0, 1),
-          minHeight: (theme) => theme.mixins.toolbar.minHeight,
+          padding: 2,
         }}
       >
         <Typography
           variant="h6"
           noWrap
           component="div"
-          sx={{ flexGrow: 1, ml: 2, color: "#FFFFFF" }} // White text for username
+          sx={{ flexGrow: 1, ml: 2, color: "#FFFFFF" }} 
         >
           {user?.username}
         </Typography>
       </Box>
-      <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.3)' }} /> {/* Lighter divider */}
+      <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.3)' }} /> 
       <List>
         <ListItem disablePadding sx={{ display: "block" }}>
           <ListItemButton
@@ -85,15 +84,15 @@ const Sidebar = ({
                 minWidth: 0,
                 mr: 3,
                 justifyContent: "center",
-                color: "#FFFFFF", // White icon
+                color: "#FFFFFF", 
               }}
             >
               <AddIcon />
             </ListItemIcon>
-            <ListItemText primary="Add Project" sx={{ color: "#FFFFFF" }} /> {/* White text */}
+            <ListItemText primary="Add Project" sx={{ color: "#FFFFFF" }} />
           </ListItemButton>
         </ListItem>
-        <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.3)' }} /> {/* Lighter divider */}
+        <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.3)' }} />
         <ListItem disablePadding sx={{ display: "block" }}>
           <ListItemButton
             sx={{
@@ -107,12 +106,12 @@ const Sidebar = ({
                 minWidth: 0,
                 mr: 3,
                 justifyContent: "center",
-                color: "#FFFFFF", // White icon
+                color: "#FFFFFF", 
               }}
             >
               <FolderIcon />
             </ListItemIcon>
-            <ListItemText primary="Projects" sx={{ color: "#FFFFFF" }} /> {/* White text */}
+            <ListItemText primary="Projects" sx={{ color: "#FFFFFF" }} /> 
           </ListItemButton>
         </ListItem>
         <List
@@ -122,8 +121,8 @@ const Sidebar = ({
         >
           {loadingProjects && (
             <ListItem sx={{ pl: 4 }}>
-              <CircularProgress size={20} sx={{ color: "#FFFFFF" }} /> {/* White spinner */}
-              <ListItemText primary="Loading projects..." sx={{ ml: 2, color: "#FFFFFF" }} /> {/* White text */}
+              <CircularProgress size={20} sx={{ color: "#FFFFFF" }} /> 
+              <ListItemText primary="Loading projects..." sx={{ ml: 2, color: "#FFFFFF" }} /> 
             </ListItem>
           )}
           {errorProjects && (
@@ -133,7 +132,7 @@ const Sidebar = ({
           )}
           {!loadingProjects && !errorProjects && projects.length === 0 && (
             <ListItem sx={{ pl: 4 }}>
-              <ListItemText primary="No projects found." sx={{ color: "#FFFFFF" }} /> {/* White text */}
+              <ListItemText primary="No projects found." sx={{ color: "#FFFFFF" }} /> 
             </ListItem>
           )}
           {projects.map((project) => (
@@ -155,10 +154,10 @@ const Sidebar = ({
                   pl: 4,
                   flexGrow: 1,
                   "&.Mui-selected": {
-                    backgroundColor: "rgba(255, 255, 255, 0.2)", // Lighter selected background
+                    backgroundColor: "rgba(255, 255, 255, 0.5)", 
                   },
                   "&:hover": {
-                    backgroundColor: "rgba(255, 255, 255, 0.1)", // Lighter hover background
+                    backgroundColor: "rgba(255, 255, 255, 0.1)", 
                   },
                 }}
               >
@@ -169,7 +168,7 @@ const Sidebar = ({
                       whiteSpace: "nowrap",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
-                      color: "#FFFFFF", // White text
+                      color: "#FFFFFF", 
                     },
                   }}
                 />
@@ -180,7 +179,7 @@ const Sidebar = ({
                   onEditProjectClick(project);
                 }}
                 size="small"
-                sx={{ mr: 1, color: "#FFFFFF" }} // White icon
+                sx={{ mr: 1, color: "#FFFFFF" }} 
               >
                 <EditIcon fontSize="small" />
               </IconButton>
@@ -189,7 +188,7 @@ const Sidebar = ({
         </List>
       </List>
       <Box sx={{ flexGrow: 1 }} />
-      <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.3)' }} /> {/* Lighter divider */}
+      <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.3)' }} /> 
       <List>
         <ListItem disablePadding sx={{ display: "block" }}>
           <ListItemButton
@@ -205,12 +204,12 @@ const Sidebar = ({
                 minWidth: 0,
                 mr: 3,
                 justifyContent: "center",
-                color: "#FFFFFF", // White icon
+                color: "#FFFFFF", 
               }}
             >
               <LogoutIcon />
             </ListItemIcon>
-            <ListItemText primary="Logout" sx={{ color: "#FFFFFF" }} /> {/* White text */}
+            <ListItemText primary="Logout" sx={{ color: "#FFFFFF" }} /> 
           </ListItemButton>
         </ListItem>
       </List>
