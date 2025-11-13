@@ -27,10 +27,12 @@ const AppRouter = () => {
     <Routes>
       {isAuthenticated ? (
         <>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/login" element={<Navigate to="/" />} />
-          <Route path="/register"element={<Navigate to="/" />} />
-          <Route path="*" element={<Navigate to="/" />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/dashboard/project/:projectId" element={<Dashboard />} />
+          <Route path="/" element={<Navigate to="/dashboard" />} />
+          <Route path="/login" element={<Navigate to="/dashboard" />} />
+          <Route path="/register" element={<Navigate to="/dashboard" />} />
+          <Route path="*" element={<Navigate to="/dashboard" />} />
         </>
       ) : (
         <>

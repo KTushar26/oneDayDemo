@@ -1,7 +1,20 @@
 import React, { useState, useEffect } from "react";
-import { Box, CssBaseline, AppBar, Toolbar, Typography, IconButton, Menu, MenuItem, ListItemIcon, ListItemText, Snackbar, Alert } from "@mui/material";
-import AccountCircle from '@mui/icons-material/AccountCircle';
-import LogoutIcon from '@mui/icons-material/Logout';
+import {
+  Box,
+  CssBaseline,
+  AppBar,
+  Toolbar,
+  Typography,
+  IconButton,
+  Menu,
+  MenuItem,
+  ListItemIcon,
+  ListItemText,
+  Snackbar,
+  Alert,
+} from "@mui/material";
+import AccountCircle from "@mui/icons-material/AccountCircle";
+import LogoutIcon from "@mui/icons-material/Logout";
 import Sidebar from "./components/Sidebar";
 import DashboardContent from "./components/DashboardContent";
 import AddProjectModal from "./components/AddProjectModal";
@@ -9,12 +22,15 @@ import AddTaskModal from "./components/AddTaskModal";
 import ConfirmationDialog from "./components/ConfirmationDialog";
 import axios from "../../api/axios";
 import { useAuth } from "../../hooks/useAuth";
-import { PROJECT_ENDPOINTS, USER_ENDPOINTS } from "../../constants/apiEndpoints";
+import { PROJECT_ENDPOINTS } from "../../constants/apiEndpoints";
+import { useParams, useNavigate } from "react-router-dom";
 
 const drawerWidth = 240;
 
 const Dashboard = () => {
   const { user, logout } = useAuth();
+  const { projectId } = useParams();
+  const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState(null);
   const [openAddProjectModal, setOpenAddProjectModal] = useState(false);
   const [openAddTaskModal, setOpenAddTaskModal] = useState(false);
@@ -51,7 +67,9 @@ const Dashboard = () => {
         if (response.data.success) {
           setProjects(response.data.result);
         } else {
-          setErrorProjects(response.data.message || "Failed to fetch projects.");
+          setErrorProjects(
+            response.data.message || "Failed to fetch projects."
+          );
         }
       } catch (err) {
         setErrorProjects(
@@ -67,25 +85,14 @@ const Dashboard = () => {
   }, [user?._id, refreshKey]);
 
   useEffect(() => {
-    const fetchDefaultProject = async () => {
-      if (!user?._id) return;
-      try {
-        const response = await axios.get(
-          USER_ENDPOINTS.GET_DEFAULT_PROJECT(user._id)
-        );
-        if (response.data.success && response.data.result.projectId) {
-          setSelectedProjectId(response.data.result.projectId);
-          setCurrentView("projectTasks");
-        } else {
-          setCurrentView("projectTasks");
-        }
-      } catch (err) {
-        console.error("Error fetching default project:", err);
-        setCurrentView("projectTasks");
-      }
-    };
-    fetchDefaultProject();
-  }, [user?._id]);
+    if (projectId) {
+      setSelectedProjectId(projectId);
+      setCurrentView("projectTasks");
+    } else {
+      setCurrentView("projectTasks");
+      setSelectedProjectId(null);
+    }
+  }, [projectId]);
 
   const handleOpenAddProjectModal = () => {
     setProjectToEdit(null);
@@ -154,8 +161,7 @@ const Dashboard = () => {
   };
 
   const handleSelectProject = (project) => {
-    setCurrentView("projectTasks");
-    setSelectedProjectId(project._id);
+    navigate(`/dashboard/project/${project._id}`);
   };
 
   const handleOpenLogoutConfirm = () => {
@@ -182,7 +188,7 @@ const Dashboard = () => {
       <CssBaseline />
       <AppBar
         position="fixed"
-        elevation={0} 
+        elevation={0}
         sx={{
           zIndex: (theme) => theme.zIndex.drawer + 1,
           width: `calc(100% - ${drawerWidth}px)`,
@@ -209,18 +215,18 @@ const Dashboard = () => {
               id="menu-appbar"
               anchorEl={anchorEl}
               anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'right',
+                vertical: "bottom",
+                horizontal: "right",
               }}
               keepMounted
               transformOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
+                vertical: "top",
+                horizontal: "right",
               }}
               open={Boolean(anchorEl)}
               onClose={handleClose}
               sx={{
-                '& .MuiPaper-root': {
+                "& .MuiPaper-root": {
                   minWidth: 180, // Adjust width as needed
                 },
               }}
@@ -228,7 +234,12 @@ const Dashboard = () => {
               <MenuItem disabled>
                 <ListItemText primary={user?.username} />
               </MenuItem>
-              <MenuItem onClick={() => { handleClose(); handleOpenLogoutConfirm(); }}>
+              <MenuItem
+                onClick={() => {
+                  handleClose();
+                  handleOpenLogoutConfirm();
+                }}
+              >
                 <ListItemIcon>
                   <LogoutIcon fontSize="small" />
                 </ListItemIcon>
@@ -253,7 +264,7 @@ const Dashboard = () => {
         sx={{
           flexGrow: 1,
           p: 2,
-          marginTop: 8
+          marginTop: 8,
         }}
       >
         <DashboardContent
@@ -295,12 +306,12 @@ const Dashboard = () => {
         open={snackbarOpen}
         autoHideDuration={6000}
         onClose={() => setSnackbarOpen(false)}
-        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
       >
         <Alert
           onClose={() => setSnackbarOpen(false)}
           severity={snackbarSeverity}
-          sx={{ width: '100%' }}
+          sx={{ width: "100%" }}
         >
           {snackbarMessage}
         </Alert>
