@@ -22,6 +22,7 @@ import {
   Dashboard as DashboardIcon,
 } from "@mui/icons-material";
 import { useAuth } from "../../../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 const drawerWidth = 240;
 
@@ -37,6 +38,7 @@ const Sidebar = ({
 }) => {
   const { user } = useAuth();
   const theme = useTheme();
+  const navigate = useNavigate();
 
   return (
     <Drawer
@@ -75,6 +77,7 @@ const Sidebar = ({
       <List>
         <ListItem disablePadding sx={{ display: "block" }}>
           <ListItemButton
+            onClick={() => navigate("/dashboard")}
             sx={{
               minHeight: 48,
               justifyContent: "initial",
@@ -180,23 +183,15 @@ const Sidebar = ({
             </ListItem>
           )}
           {projects.map((project) => (
-            <ListItem
-              key={project._id}
-              disablePadding
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-              }}
-              onClick={() => onSelectProject(project)}
-            >
+            <ListItem key={project._id} disablePadding sx={{ display: "block" }}>
               <ListItemButton
                 selected={
                   currentView === "projectTasks" &&
                   selectedProjectId === project._id
                 }
+                onClick={() => onSelectProject(project)}
                 sx={{
                   pl: 4,
-                  flexGrow: 1,
                   "&.Mui-selected": {
                     backgroundColor: alpha(theme.palette.text.primary, 0.1),
                   },
@@ -216,17 +211,17 @@ const Sidebar = ({
                     },
                   }}
                 />
+                <IconButton
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onEditProjectClick(project);
+                  }}
+                  size="small"
+                  sx={{ color: theme.palette.text.primary }}
+                >
+                  <EditIcon fontSize="small" />
+                </IconButton>
               </ListItemButton>
-              <IconButton
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onEditProjectClick(project);
-                }}
-                size="small"
-                sx={{ mr: 1, color: theme.palette.text.primary }}
-              >
-                <EditIcon fontSize="small" />
-              </IconButton>
             </ListItem>
           ))}
         </List>

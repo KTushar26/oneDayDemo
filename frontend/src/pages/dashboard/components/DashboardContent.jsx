@@ -1,6 +1,7 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import ProjectTasks from './ProjectTasks';
+import DashboardWelcome from './DashboardWelcome';
 
 const DashboardContent = ({
   currentView,
@@ -14,7 +15,7 @@ const DashboardContent = ({
 }) => {
   return (
     <Box component="main" sx={{ flexGrow: 1, transition: 'margin-left 0.3s' }}>
-      {currentView === 'projectTasks' && selectedProjectId && (
+      {currentView === 'projectTasks' && selectedProjectId ? (
         <ProjectTasks
           projectId={selectedProjectId}
           handleOpenAddTaskModal={handleOpenAddTaskModal}
@@ -24,9 +25,8 @@ const DashboardContent = ({
           setSnackbarMessage={setSnackbarMessage}
           setSnackbarSeverity={setSnackbarSeverity}
         />
-      )}
-      {currentView === 'projectTasks' && !selectedProjectId && (
-        <Typography>Select a project to see tasks, or add a new project.</Typography>
+      ) : (
+        <DashboardWelcome />
       )}
     </Box>
   );
