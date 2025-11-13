@@ -12,12 +12,14 @@ import {
   CircularProgress,
   Alert,
   IconButton,
+  Avatar,
 } from "@mui/material";
+import { useTheme, alpha } from "@mui/material/styles";
 import {
   Add as AddIcon,
   Folder as FolderIcon,
-  Logout as LogoutIcon,
   Edit as EditIcon,
+  Dashboard as DashboardIcon,
 } from "@mui/icons-material";
 import { useAuth } from "../../../hooks/useAuth";
 
@@ -29,12 +31,12 @@ const Sidebar = ({
   loadingProjects,
   errorProjects,
   onSelectProject,
-  onLogoutClick,
   currentView,
   selectedProjectId,
   onEditProjectClick,
 }) => {
   const { user } = useAuth();
+  const theme = useTheme();
 
   return (
     <Drawer
@@ -46,8 +48,8 @@ const Sidebar = ({
         [`& .MuiDrawer-paper`]: {
           width: drawerWidth,
           boxSizing: "border-box",
-          backgroundColor: "#42a5f5", 
-          color: "#FFFFFF", 
+          backgroundColor: theme.palette.background.sidebar,
+          color: theme.palette.text.primary,
         },
       }}
     >
@@ -59,17 +61,42 @@ const Sidebar = ({
           padding: 2,
         }}
       >
+        <Avatar sx={{ mr: 2 }}>{user?.username.charAt(0)}</Avatar>
         <Typography
           variant="h6"
           noWrap
           component="div"
-          sx={{ flexGrow: 1, ml: 2, color: "#FFFFFF" }} 
+          sx={{ flexGrow: 1, color: theme.palette.text.primary }}
         >
           {user?.username}
         </Typography>
       </Box>
-      <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.3)' }} /> 
+      <Divider sx={{ borderColor: alpha(theme.palette.text.primary, 0.3) }} />
       <List>
+        <ListItem disablePadding sx={{ display: "block" }}>
+          <ListItemButton
+            sx={{
+              minHeight: 48,
+              justifyContent: "initial",
+              px: 2.5,
+            }}
+          >
+            <ListItemIcon
+              sx={{
+                minWidth: 0,
+                mr: 3,
+                justifyContent: "center",
+                color: theme.palette.text.primary,
+              }}
+            >
+              <DashboardIcon />
+            </ListItemIcon>
+            <ListItemText
+              primary="Dashboard"
+              sx={{ color: theme.palette.text.primary }}
+            />
+          </ListItemButton>
+        </ListItem>
         <ListItem disablePadding sx={{ display: "block" }}>
           <ListItemButton
             onClick={onAddProjectClick}
@@ -84,15 +111,20 @@ const Sidebar = ({
                 minWidth: 0,
                 mr: 3,
                 justifyContent: "center",
-                color: "#FFFFFF", 
+                color: theme.palette.text.primary,
               }}
             >
               <AddIcon />
             </ListItemIcon>
-            <ListItemText primary="Add Project" sx={{ color: "#FFFFFF" }} />
+            <ListItemText
+              primary="Add Project"
+              sx={{ color: theme.palette.text.primary }}
+            />
           </ListItemButton>
         </ListItem>
-        <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.3)' }} />
+        <Divider
+          sx={{ my: 1, borderColor: alpha(theme.palette.text.primary, 0.3) }}
+        />
         <ListItem disablePadding sx={{ display: "block" }}>
           <ListItemButton
             sx={{
@@ -106,12 +138,15 @@ const Sidebar = ({
                 minWidth: 0,
                 mr: 3,
                 justifyContent: "center",
-                color: "#FFFFFF", 
+                color: theme.palette.text.primary,
               }}
             >
               <FolderIcon />
             </ListItemIcon>
-            <ListItemText primary="Projects" sx={{ color: "#FFFFFF" }} /> 
+            <ListItemText
+              primary="Projects"
+              sx={{ color: theme.palette.text.primary }}
+            />
           </ListItemButton>
         </ListItem>
         <List
@@ -121,8 +156,14 @@ const Sidebar = ({
         >
           {loadingProjects && (
             <ListItem sx={{ pl: 4 }}>
-              <CircularProgress size={20} sx={{ color: "#FFFFFF" }} /> 
-              <ListItemText primary="Loading projects..." sx={{ ml: 2, color: "#FFFFFF" }} /> 
+              <CircularProgress
+                size={20}
+                sx={{ color: theme.palette.text.primary }}
+              />
+              <ListItemText
+                primary="Loading projects..."
+                sx={{ ml: 2, color: theme.palette.text.primary }}
+              />
             </ListItem>
           )}
           {errorProjects && (
@@ -132,7 +173,10 @@ const Sidebar = ({
           )}
           {!loadingProjects && !errorProjects && projects.length === 0 && (
             <ListItem sx={{ pl: 4 }}>
-              <ListItemText primary="No projects found." sx={{ color: "#FFFFFF" }} /> 
+              <ListItemText
+                primary="No projects found."
+                sx={{ color: theme.palette.text.primary }}
+              />
             </ListItem>
           )}
           {projects.map((project) => (
@@ -154,10 +198,10 @@ const Sidebar = ({
                   pl: 4,
                   flexGrow: 1,
                   "&.Mui-selected": {
-                    backgroundColor: "rgba(255, 255, 255, 0.5)", 
+                    backgroundColor: alpha(theme.palette.text.primary, 0.1),
                   },
                   "&:hover": {
-                    backgroundColor: "rgba(255, 255, 255, 0.1)", 
+                    backgroundColor: alpha(theme.palette.text.primary, 0.05),
                   },
                 }}
               >
@@ -168,7 +212,7 @@ const Sidebar = ({
                       whiteSpace: "nowrap",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
-                      color: "#FFFFFF", 
+                      color: theme.palette.text.primary,
                     },
                   }}
                 />
@@ -179,7 +223,7 @@ const Sidebar = ({
                   onEditProjectClick(project);
                 }}
                 size="small"
-                sx={{ mr: 1, color: "#FFFFFF" }} 
+                sx={{ mr: 1, color: theme.palette.text.primary }}
               >
                 <EditIcon fontSize="small" />
               </IconButton>
@@ -188,31 +232,7 @@ const Sidebar = ({
         </List>
       </List>
       <Box sx={{ flexGrow: 1 }} />
-      <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.3)' }} /> 
-      <List>
-        <ListItem disablePadding sx={{ display: "block" }}>
-          <ListItemButton
-            onClick={onLogoutClick}
-            sx={{
-              minHeight: 48,
-              justifyContent: "initial",
-              px: 2.5,
-            }}
-          >
-            <ListItemIcon
-              sx={{
-                minWidth: 0,
-                mr: 3,
-                justifyContent: "center",
-                color: "#FFFFFF", 
-              }}
-            >
-              <LogoutIcon />
-            </ListItemIcon>
-            <ListItemText primary="Logout" sx={{ color: "#FFFFFF" }} /> 
-          </ListItemButton>
-        </ListItem>
-      </List>
+      <Divider sx={{ borderColor: alpha(theme.palette.text.primary, 0.3) }} />
     </Drawer>
   );
 };

@@ -118,8 +118,6 @@ const Login = () => {
         sx={{
           maxWidth: 450,
           width: "100%",
-          borderRadius: 4,
-          backgroundColor: "#D1E5F4",
           p: 3,
         }}
       >
@@ -151,17 +149,9 @@ const Login = () => {
                 value={email}
                 onChange={(e) => handleFieldChange("email", e.target.value)}
                 variant="outlined"
-                sx={{
-                  backgroundColor: "#EFF1F9",
-                  borderRadius: 2,
-                  "& .MuiOutlinedInput-notchedOutline": { border: "none" },
-                }}
+                error={!!fieldErrors.email}
+                helperText={fieldErrors.email}
               />
-              {fieldErrors.email && (
-                <Typography color="error" fontSize={12} sx={{ mt: 0.5, ml: 1 }}>
-                  {fieldErrors.email}
-                </Typography>
-              )}
             </Box>
 
             <Box sx={{ width: "100%" }}>
@@ -172,11 +162,8 @@ const Login = () => {
                 value={password}
                 onChange={(e) => handleFieldChange("password", e.target.value)}
                 variant="outlined"
-                sx={{
-                  backgroundColor: "#EFF1F9",
-                  borderRadius: 2,
-                  "& .MuiOutlinedInput-notchedOutline": { border: "none" },
-                }}
+                error={!!fieldErrors.password}
+                helperText={fieldErrors.password}
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">
@@ -191,11 +178,6 @@ const Login = () => {
                   ),
                 }}
               />
-              {fieldErrors.password && (
-                <Typography color="error" fontSize={12} sx={{ mt: 0.5, ml: 1 }}>
-                  {fieldErrors.password}
-                </Typography>
-              )}
             </Box>
 
             <Box sx={{ alignSelf: "flex-end", width: "100%" }}>
@@ -205,7 +187,7 @@ const Login = () => {
                 to="/recover"
                 sx={{
                   textDecoration: "none",
-                  color: "#5570F1",
+                  color: "primary.main",
                   fontSize: "0.875rem",
                   float: "right",
                   mt: -1,
@@ -219,7 +201,7 @@ const Login = () => {
               Don't have an account?{" "}
               <Link
                 to="/register"
-                style={{ color: "#5570F1", textDecoration: "none" }}
+                style={{ color: "primary.main", textDecoration: "none" }}
               >
                 Sign Up
               </Link>
@@ -232,8 +214,6 @@ const Login = () => {
               color="primary"
               disabled={isPreparingData}
               sx={{
-                textTransform: "none",
-                borderRadius: 2,
                 fontSize: "1rem",
                 px: 8,
               }}
@@ -247,7 +227,7 @@ const Login = () => {
         open={snackbarOpen}
         autoHideDuration={6000}
         onClose={() => setSnackbarOpen(false)}
-        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
       >
         <Alert
           onClose={() => setSnackbarOpen(false)}

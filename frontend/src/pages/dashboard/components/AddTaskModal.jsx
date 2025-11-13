@@ -12,6 +12,8 @@ import {
   Select,
   MenuItem,
   Typography,
+  CircularProgress,
+  Alert,
 } from '@mui/material';
 import axios from '../../../api/axios';
 import { useAuth } from '../../../hooks/useAuth';
@@ -107,6 +109,11 @@ const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId
     <Dialog open={open} onClose={handleClose}>
       <DialogTitle>{isEditMode ? 'Edit Task' : 'Add New Task'}</DialogTitle>
       <DialogContent>
+        {error && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {error}
+          </Alert>
+        )}
         <Box component="form" noValidate autoComplete="off" sx={{ mt: 1 }}>
           <TextField
             autoFocus
@@ -160,17 +167,12 @@ const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId
               <Typography color="error" variant="caption">Assigned To is required</Typography>
             )}
           </FormControl>
-          {error && (
-            <Typography color="error" variant="body2" sx={{ mt: 2 }}>
-              {error}
-            </Typography>
-          )}
         </Box>
       </DialogContent>
       <DialogActions>
-        <Button onClick={handleClose} disabled={loading}>Cancel</Button>
-        <Button onClick={handleSubmit} disabled={loading}>
-          {loading ? (isEditMode ? 'Updating...' : 'Adding...') : (isEditMode ? 'Update Task' : 'Add Task')}
+        <Button onClick={handleClose} disabled={loading} variant="outlined" color="secondary">Cancel</Button>
+        <Button variant="contained" onClick={handleSubmit} disabled={loading}>
+          {loading ? <CircularProgress size={24} /> : (isEditMode ? 'Update Task' : 'Add Task')}
         </Button>
       </DialogActions>
     </Dialog>

@@ -127,8 +127,6 @@ const Register = () => {
         sx={{
           maxWidth: 450,
           width: "100%",
-          borderRadius: 3,
-          backgroundColor: "#D1E5F4",
           p: 2,
           pb: 0,
         }}
@@ -162,19 +160,9 @@ const Register = () => {
                 placeholder="Your Full Name"
                 value={username}
                 onChange={(e) => handleFieldChange("username", e.target.value)}
-                sx={{
-                  backgroundColor: "#EFF1F9",
-                  borderRadius: 2,
-                  "& .MuiOutlinedInput-notchedOutline": {
-                    border: "none",
-                  },
-                }}
+                error={!!fieldErrors.username}
+                helperText={fieldErrors.username}
               />
-              {fieldErrors.username && (
-                <Typography color="error" fontSize={12} sx={{ mt: 0.5, ml: 1 }}>
-                  {fieldErrors.username}
-                </Typography>
-              )}
             </Box>
 
             <Box sx={{ width: "100%" }}>
@@ -184,19 +172,9 @@ const Register = () => {
                 placeholder="Your Email Address"
                 value={email}
                 onChange={(e) => handleFieldChange("email", e.target.value)}
-                sx={{
-                  backgroundColor: "#EFF1F9",
-                  borderRadius: 2,
-                  "& .MuiOutlinedInput-notchedOutline": {
-                    border: "none",
-                  },
-                }}
+                error={!!fieldErrors.email}
+                helperText={fieldErrors.email}
               />
-              {fieldErrors.email && (
-                <Typography color="error" fontSize={12} sx={{ mt: 0.5, ml: 1 }}>
-                  {fieldErrors.email}
-                </Typography>
-              )}
             </Box>
             <Box sx={{ width: "100%" }}>
               <TextField
@@ -206,13 +184,8 @@ const Register = () => {
                 placeholder="Create a Strong Password"
                 value={password}
                 onChange={(e) => handleFieldChange("password", e.target.value)}
-                sx={{
-                  backgroundColor: "#EFF1F9",
-                  borderRadius: 2,
-                  "& .MuiOutlinedInput-notchedOutline": {
-                    border: "none",
-                  },
-                }}
+                error={!!fieldErrors.password}
+                helperText={fieldErrors.password}
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">
@@ -233,18 +206,13 @@ const Register = () => {
                   ),
                 }}
               />
-              {fieldErrors.password && (
-                <Typography color="error" fontSize={12} sx={{ mt: 0.5, ml: 1 }}>
-                  {fieldErrors.password}
-                </Typography>
-              )}
             </Box>
 
             <Typography variant="body2" color="text.secondary" sx={{ my: 1 }}>
               Already have an account?{" "}
               <Link
                 to="/login"
-                style={{ color: "#5570F1", textDecoration: "none" }}
+                style={{ color: "primary.main", textDecoration: "none" }}
               >
                 Login
               </Link>
@@ -255,9 +223,7 @@ const Register = () => {
               variant="contained"
               color="primary"
               sx={{
-                textTransform: "none",
                 py: 1.3,
-                borderRadius: 2,
                 mt: 1,
                 px: 8,
                 fontSize: "1rem",
@@ -272,7 +238,7 @@ const Register = () => {
         open={snackbarOpen}
         autoHideDuration={6000}
         onClose={() => setSnackbarOpen(false)}
-        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
       >
         <Alert
           onClose={() => setSnackbarOpen(false)}

@@ -1,8 +1,12 @@
-import './App.css';
 import AppRouter from './routes/Router';
+import { Box } from '@mui/material';
 
 function App() {
-  return<AppRouter />;
+  return (
+    <Box>
+      <AppRouter />
+    </Box>
+  );
 }
 
 export default App;

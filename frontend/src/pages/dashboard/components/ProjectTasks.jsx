@@ -14,7 +14,10 @@ import {
   Pagination,
   Button,
   IconButton,
+  CircularProgress,
+  Alert,
 } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -28,8 +31,12 @@ const ProjectTasks = ({
   handleOpenAddTaskModal,
   handleOpenEditTaskModal,
   refreshKey,
+  setSnackbarOpen,
+  setSnackbarMessage,
+  setSnackbarSeverity,
 }) => {
   const { user } = useAuth();
+  const theme = useTheme();
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -72,9 +79,14 @@ const ProjectTasks = ({
           task._id === taskId ? { ...task, status: newStatus } : task
         )
       );
+      setSnackbarMessage("Task status updated successfully!");
+      setSnackbarSeverity("success");
+      setSnackbarOpen(true);
     } catch (err) {
       console.error("Failed to update task status:", err);
-      // Optionally, revert UI change or show error message
+      setSnackbarMessage("Failed to update task status.");
+      setSnackbarSeverity("error");
+      setSnackbarOpen(true);
     }
   };
 
@@ -116,11 +128,33 @@ const ProjectTasks = ({
   );
 
   if (loading) {
-    return <Typography>Loading tasks...</Typography>;
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          minHeight: '200px', // Adjust as needed
+        }}
+      >
+        <CircularProgress />
+      </Box>
+    );
   }
 
   if (error) {
-    return <Typography color="error">{error}</Typography>;
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          minHeight: '200px', // Adjust as needed
+        }}
+      >
+        <Alert severity="error">{error}</Alert>
+      </Box>
+    );
   }
 
   return (
@@ -151,27 +185,27 @@ const ProjectTasks = ({
               <TableHead>
                 <TableRow>
                   <TableCell
-                    sx={{ padding: "4px 8px", backgroundColor: "#FFFACD" }}
+                    sx={{ backgroundColor: theme.palette.background.tableHeader }}
                   >
                     Title
                   </TableCell>
                   <TableCell
-                    sx={{ padding: "4px 8px", backgroundColor: "#FFFACD" }}
+                    sx={{ backgroundColor: theme.palette.background.tableHeader }}
                   >
                     Description
                   </TableCell>
                   <TableCell
-                    sx={{ padding: "4px 8px", backgroundColor: "#FFFACD" }}
+                    sx={{ backgroundColor: theme.palette.background.tableHeader }}
                   >
                     Assigned To
                   </TableCell>
                   <TableCell
-                    sx={{ padding: "4px 8px", backgroundColor: "#FFFACD" }}
+                    sx={{ backgroundColor: theme.palette.background.tableHeader }}
                   >
                     Status
                   </TableCell>
                   <TableCell
-                    sx={{ padding: "4px 8px", backgroundColor: "#FFFACD" }}
+                    sx={{ backgroundColor: theme.palette.background.tableHeader }}
                   >
                     Actions
                   </TableCell>
@@ -180,24 +214,31 @@ const ProjectTasks = ({
               <TableBody>
                 {paginatedTasks.map((task) => (
                   <TableRow key={task._id}>
-                    <TableCell sx={{ padding: "4px 8px" }}>
+                    <TableCell>
                       {task.title}
                     </TableCell>
-                    <TableCell sx={{ padding: "4px 8px" }}>
+                    <TableCell>
                       {task.description}
                     </TableCell>
-                    <TableCell sx={{ padding: "4px 8px" }}>
+                    <TableCell>
                       {task.assignedTo?.username}
                     </TableCell>
-                    <TableCell sx={{ padding: "4px 8px" }}>
+                    <TableCell>
                       <FormControl fullWidth>
                         <Select
                           size="small"
                           value={task.status}
-                          sx={{ ".MuiInputBase-input": { padding: "4px 8px" } }}
                           onChange={(event) =>
                             handleStatusChange(event, task._id)
                           }
+                          sx={{
+                            backgroundColor:
+                              task.status === 'pending'
+                                ? theme.palette.status.pending
+                                : task.status === 'in-progress'
+                                ? theme.palette.status.inProgress
+                                : theme.palette.status.completed,
+                          }}
                         >
                           <MenuItem value="pending">Pending</MenuItem>
                           <MenuItem value="in-progress">In-Progress</MenuItem>
@@ -205,11 +246,11 @@ const ProjectTasks = ({
                         </Select>
                       </FormControl>
                     </TableCell>
-                    <TableCell sx={{ padding: "6px 16px" }}>
-                      <IconButton onClick={() => handleOpenEditTaskModal(task)}>
+                    <TableCell>
+                      <IconButton color="primary" onClick={() => handleOpenEditTaskModal(task)}>
                         <EditIcon />
                       </IconButton>
-                      <IconButton onClick={() => handleDeleteClick(task)}>
+                      <IconButton color="error" onClick={() => handleDeleteClick(task)}>
                         <DeleteIcon />
                       </IconButton>
                     </TableCell>

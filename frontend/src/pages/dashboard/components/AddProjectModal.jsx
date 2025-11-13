@@ -7,7 +7,9 @@ import {
   DialogContent,
   DialogTitle,
   Box,
-  Typography
+  Typography,
+  CircularProgress,
+  Alert,
   } from '@mui/material';
 import axios from '../../../api/axios';
 import { useAuth } from '../../../hooks/useAuth';
@@ -83,6 +85,11 @@ const AddProjectModal = ({ open, handleClose, onProjectAdded, onProjectUpdated, 
     <Dialog open={open} onClose={handleClose}>
       <DialogTitle>{isEditMode ? 'Edit Project' : 'Add New Project'}</DialogTitle>
       <DialogContent>
+        {error && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {error}
+          </Alert>
+        )}
         <Box component="form" noValidate autoComplete="off" sx={{ mt: 1 }}>
           <TextField
             autoFocus
@@ -112,17 +119,12 @@ const AddProjectModal = ({ open, handleClose, onProjectAdded, onProjectUpdated, 
             error={!!error && !description}
             helperText={!!error && !description ? 'Description is required' : ''}
           />
-          {error && (
-            <Typography color="error" variant="body2" sx={{ mt: 2 }}>
-              {error}
-            </Typography>
-          )}
         </Box>
       </DialogContent>
       <DialogActions>
-        <Button onClick={handleClose} disabled={loading}>Cancel</Button>
-        <Button onClick={handleSubmit} disabled={loading}>
-          {loading ? (isEditMode ? 'Updating...' : 'Adding...') : (isEditMode ? 'Update Project' : 'Add Project')}
+        <Button onClick={handleClose} disabled={loading} variant="outlined" color="secondary">Cancel</Button>
+        <Button variant="contained" onClick={handleSubmit} disabled={loading}>
+          {loading ? <CircularProgress size={24} /> : (isEditMode ? 'Update Project' : 'Add Project')}
         </Button>
       </DialogActions>
     </Dialog>

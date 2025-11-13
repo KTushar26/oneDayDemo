@@ -23,8 +23,8 @@ const ConfirmationDialog = ({ open, handleClose, handleConfirm, title, descripti
         </DialogContentText>
       </DialogContent>
       <DialogActions>
-        <Button onClick={handleClose}>Cancel</Button>
-        <Button onClick={handleConfirm} autoFocus color="primary">
+        <Button onClick={handleClose} variant="outlined" color="secondary">Cancel</Button>
+        <Button onClick={handleConfirm} autoFocus color="primary" variant="contained">
           Confirm
         </Button>
       </DialogActions>
