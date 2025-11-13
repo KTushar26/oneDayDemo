@@ -24,7 +24,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import axios from "../../../api/axios";
 import { useAuth } from "../../../hooks/useAuth";
 import { TASK_ENDPOINTS } from "../../../constants/apiEndpoints";
-import ConfirmationDialog from "./ConfirmationDialog"; // Already exists
+import ConfirmationDialog from "./ConfirmationDialog"; 
 
 const ProjectTasks = ({
   projectId,
@@ -134,7 +134,7 @@ const ProjectTasks = ({
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          minHeight: '200px', // Adjust as needed
+          minHeight: '200px', 
         }}
       >
         <CircularProgress />
@@ -180,7 +180,22 @@ const ProjectTasks = ({
         <Typography>No tasks found for this project.</Typography>
       ) : (
         <>
-          <TableContainer sx={{ maxHeight: "70vh" }}>
+          <TableContainer
+            sx={{
+              maxHeight: "70vh",
+              "&::-webkit-scrollbar": {
+                width: "8px",
+                height: "8px",
+              },
+              "&::-webkit-scrollbar-track": {
+                backgroundColor: theme.palette.grey[200],
+              },
+              "&::-webkit-scrollbar-thumb": {
+                backgroundColor: theme.palette.grey[400],
+                borderRadius: "4px",
+              },
+            }}
+          >
             <Table stickyHeader>
               <TableHead>
                 <TableRow>

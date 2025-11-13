@@ -155,7 +155,23 @@ const Sidebar = ({
         <List
           component="div"
           disablePadding
-          sx={{ maxHeight: "300px", overflowY: "auto" }}
+          sx={{
+            maxHeight: "65dvh",
+            overflowY: "auto",
+            "&::-webkit-scrollbar": {
+              width: "8px",
+            },
+            "&::-webkit-scrollbar-track": {
+              backgroundColor: alpha(theme.palette.text.primary, 0.1),
+            },
+            "&::-webkit-scrollbar-thumb": {
+              backgroundColor: alpha(theme.palette.text.primary, 0.3),
+              borderRadius: "4px",
+            },
+            "&::-webkit-scrollbar-thumb:hover": {
+              backgroundColor: alpha(theme.palette.text.primary, 0.5),
+            },
+          }}
         >
           {loadingProjects && (
             <ListItem sx={{ pl: 4 }}>
@@ -183,7 +199,11 @@ const Sidebar = ({
             </ListItem>
           )}
           {projects.map((project) => (
-            <ListItem key={project._id} disablePadding sx={{ display: "block" }}>
+            <ListItem
+              key={project._id}
+              disablePadding
+              sx={{ display: "block" }}
+            >
               <ListItemButton
                 selected={
                   currentView === "projectTasks" &&
