@@ -227,7 +227,7 @@ const Dashboard = () => {
               onClose={handleClose}
               sx={{
                 "& .MuiPaper-root": {
-                  minWidth: 180, // Adjust width as needed
+                  minWidth: 180, 
                 },
               }}
             >

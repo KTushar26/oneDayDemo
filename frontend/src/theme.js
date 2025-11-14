@@ -5,7 +5,7 @@ const theme = createTheme({
   palette: {
     mode: 'dark',
     primary: {
-      main: '#123458',
+      main: '#0b2643ff',
     },
     secondary: {
       main: '#D4C9BE',
@@ -14,16 +14,16 @@ const theme = createTheme({
       default: '#030303',
       paper: '#121212',
       tableHeader: '#272727',
-      sidebar: '#123458',
+      sidebar: '#0b2643ff',
     },
     text: {
       primary: '#F1EFEC',
       secondary: '#D4C9BE',
     },
     status: {
-      pending: orange[500],
-      inProgress: blue[500],
-      completed: green[500],
+      pending: orange[400],
+      inProgress: blue[400],
+      completed: green[400],
     },
   },
   typography: {
