@@ -24,7 +24,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import axios from "../../../api/axios";
 import { useAuth } from "../../../hooks/useAuth";
 import { TASK_ENDPOINTS } from "../../../constants/apiEndpoints";
-import ConfirmationDialog from "./ConfirmationDialog"; 
+import ConfirmationDialog from "./ConfirmationDialog";
 
 const ProjectTasks = ({
   projectId,
@@ -131,10 +131,10 @@ const ProjectTasks = ({
     return (
       <Box
         sx={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          minHeight: '200px', 
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          minHeight: "200px",
         }}
       >
         <CircularProgress />
@@ -146,10 +146,10 @@ const ProjectTasks = ({
     return (
       <Box
         sx={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          minHeight: '200px', // Adjust as needed
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          minHeight: "200px",
         }}
       >
         <Alert severity="error">{error}</Alert>
@@ -185,11 +185,11 @@ const ProjectTasks = ({
             className="card-3d"
             sx={{
               maxHeight: "70vh",
-              borderRadius: '12px',
+              borderRadius: "12px",
               boxShadow: theme.shadows[10],
               border: `1px solid ${alpha(theme.palette.text.primary, 0.12)}`,
               "&::-webkit-scrollbar": {
-                width: "8px",
+                width: "6px",
                 height: "8px",
               },
               "&::-webkit-scrollbar-track": {
@@ -208,46 +208,61 @@ const ProjectTasks = ({
               <TableHead>
                 <TableRow>
                   <TableCell
-                    sx={{ 
+                    sx={{
                       backgroundColor: theme.palette.background.paper,
-                      borderBottom: `2px solid ${alpha(theme.palette.text.primary, 0.12)}`,
-                      fontWeight: 'bold',
+                      borderBottom: `2px solid ${alpha(
+                        theme.palette.text.primary,
+                        0.12
+                      )}`,
+                      fontWeight: "bold",
                     }}
                   >
                     Title
                   </TableCell>
                   <TableCell
-                    sx={{ 
+                    sx={{
                       backgroundColor: theme.palette.background.paper,
-                      borderBottom: `2px solid ${alpha(theme.palette.text.primary, 0.12)}`,
-                      fontWeight: 'bold',
+                      borderBottom: `2px solid ${alpha(
+                        theme.palette.text.primary,
+                        0.12
+                      )}`,
+                      fontWeight: "bold",
                     }}
                   >
                     Description
                   </TableCell>
                   <TableCell
-                    sx={{ 
+                    sx={{
                       backgroundColor: theme.palette.background.paper,
-                      borderBottom: `2px solid ${alpha(theme.palette.text.primary, 0.12)}`,
-                      fontWeight: 'bold',
+                      borderBottom: `2px solid ${alpha(
+                        theme.palette.text.primary,
+                        0.12
+                      )}`,
+                      fontWeight: "bold",
                     }}
                   >
                     Assigned To
                   </TableCell>
                   <TableCell
-                    sx={{ 
+                    sx={{
                       backgroundColor: theme.palette.background.paper,
-                      borderBottom: `2px solid ${alpha(theme.palette.text.primary, 0.12)}`,
-                      fontWeight: 'bold',
+                      borderBottom: `2px solid ${alpha(
+                        theme.palette.text.primary,
+                        0.12
+                      )}`,
+                      fontWeight: "bold",
                     }}
                   >
                     Status
                   </TableCell>
                   <TableCell
-                    sx={{ 
+                    sx={{
                       backgroundColor: theme.palette.background.paper,
-                      borderBottom: `2px solid ${alpha(theme.palette.text.primary, 0.12)}`,
-                      fontWeight: 'bold',
+                      borderBottom: `2px solid ${alpha(
+                        theme.palette.text.primary,
+                        0.12
+                      )}`,
+                      fontWeight: "bold",
                     }}
                   >
                     Actions
@@ -256,28 +271,34 @@ const ProjectTasks = ({
               </TableHead>
               <TableBody>
                 {paginatedTasks.map((task, index) => (
-                  <TableRow 
+                  <TableRow
                     key={task._id}
                     sx={{
-                      '&:nth-of-type(odd)': {
-                        backgroundColor: alpha(theme.palette.text.primary, 0.05),
+                      "&:nth-of-type(odd)": {
+                        backgroundColor: alpha(
+                          theme.palette.text.primary,
+                          0.05
+                        ),
                       },
-                      '&:hover': {
+                      "&:hover": {
                         backgroundColor: alpha(theme.palette.primary.main, 0.1),
                       },
-                      borderBottom: `1px solid ${alpha(theme.palette.text.primary, 0.05)}`,
+                      borderBottom: `1px solid ${alpha(
+                        theme.palette.text.primary,
+                        0.05
+                      )}`,
                     }}
                   >
-                    <TableCell sx={{ borderBottom: 'none' }}>
+                    <TableCell sx={{ borderBottom: "none" }}>
                       {task.title}
                     </TableCell>
-                    <TableCell sx={{ borderBottom: 'none' }}>
+                    <TableCell sx={{ borderBottom: "none" }}>
                       {task.description}
                     </TableCell>
-                    <TableCell sx={{ borderBottom: 'none' }}>
+                    <TableCell sx={{ borderBottom: "none" }}>
                       {task.assignedTo?.username}
                     </TableCell>
-                    <TableCell sx={{ borderBottom: 'none' }}>
+                    <TableCell sx={{ borderBottom: "none" }}>
                       <FormControl fullWidth>
                         <Select
                           size="small"
@@ -286,21 +307,21 @@ const ProjectTasks = ({
                             handleStatusChange(event, task._id)
                           }
                           sx={{
-                            borderRadius: '8px',
+                            borderRadius: "8px",
                             color: theme.palette.getContrastText(
-                              task.status === 'pending'
+                              task.status === "pending"
                                 ? alpha(theme.palette.status.pending, 0.7)
-                                : task.status === 'in-progress'
+                                : task.status === "in-progress"
                                 ? alpha(theme.palette.status.inProgress, 0.7)
                                 : alpha(theme.palette.status.completed, 0.7)
                             ),
-                            '& .MuiSelect-select': {
-                              padding: '8px 12px',
+                            "& .MuiSelect-select": {
+                              padding: "8px 12px",
                             },
                             backgroundColor:
-                              task.status === 'pending'
+                              task.status === "pending"
                                 ? alpha(theme.palette.status.pending, 0.7)
-                                : task.status === 'in-progress'
+                                : task.status === "in-progress"
                                 ? alpha(theme.palette.status.inProgress, 0.7)
                                 : alpha(theme.palette.status.completed, 0.7),
                           }}
@@ -311,11 +332,17 @@ const ProjectTasks = ({
                         </Select>
                       </FormControl>
                     </TableCell>
-                    <TableCell sx={{ borderBottom: 'none' }}>
-                      <IconButton color="primary" onClick={() => handleOpenEditTaskModal(task)}>
+                    <TableCell sx={{ borderBottom: "none" }}>
+                      <IconButton
+                        color="primary"
+                        onClick={() => handleOpenEditTaskModal(task)}
+                      >
                         <EditIcon />
                       </IconButton>
-                      <IconButton color="error" onClick={() => handleDeleteClick(task)}>
+                      <IconButton
+                        color="error"
+                        onClick={() => handleDeleteClick(task)}
+                      >
                         <DeleteIcon />
                       </IconButton>
                     </TableCell>

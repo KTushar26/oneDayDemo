@@ -187,7 +187,13 @@ const Dashboard = () => {
   };
 
   return (
-    <Box sx={{ display: "flex", bgcolor: 'background.default', minHeight: '100vh' }}>
+    <Box
+      sx={{
+        display: "flex",
+        bgcolor: "background.default",
+        minHeight: "100vh",
+      }}
+    >
       <CssBaseline />
       <AppBar
         position="fixed"
@@ -199,11 +205,22 @@ const Dashboard = () => {
         }}
       >
         <Toolbar>
-          <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1, color: 'text.primary' }}>
+          <Typography
+            variant="h6"
+            noWrap
+            component="div"
+            sx={{ flexGrow: 1, color: "text.primary" }}
+          >
             Dashboard
           </Typography>
-          <Typography sx={{ color: 'text.primary' }}>{mode === 'dark' ? 'Dark Mode' : 'Light Mode'}</Typography>
-          <Switch checked={mode === 'dark'} onChange={toggleTheme} color="primary" />
+          <Typography sx={{ color: "text.primary" }}>
+            {mode === "dark" ? "Dark Mode" : "Light Mode"}
+          </Typography>
+          <Switch
+            checked={mode === "light"}
+            onChange={toggleTheme}
+            color="primary"
+          />
           <div>
             <IconButton
               size="large"
@@ -212,7 +229,7 @@ const Dashboard = () => {
               aria-haspopup="true"
               onClick={handleMenu}
             >
-              <AccountCircle sx={{ color: 'text.primary' }} />
+              <AccountCircle sx={{ color: "text.primary" }} />
             </IconButton>
             <Menu
               id="menu-appbar"
@@ -230,7 +247,7 @@ const Dashboard = () => {
               onClose={handleClose}
               sx={{
                 "& .MuiPaper-root": {
-                  minWidth: 180, 
+                  minWidth: 180,
                 },
               }}
             >
@@ -307,7 +324,7 @@ const Dashboard = () => {
       />
       <Snackbar
         open={snackbarOpen}
-        autoHideDuration={6000}
+        autoHideDuration={3000}
         onClose={() => setSnackbarOpen(false)}
         anchorOrigin={{ vertical: "top", horizontal: "right" }}
       >

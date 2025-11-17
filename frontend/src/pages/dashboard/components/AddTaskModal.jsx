@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Button,
   TextField,
@@ -14,16 +14,26 @@ import {
   Typography,
   CircularProgress,
   Alert,
-} from '@mui/material';
-import axios from '../../../api/axios';
-import { useAuth } from '../../../hooks/useAuth';
-import { TASK_ENDPOINTS, USER_ENDPOINTS } from '../../../constants/apiEndpoints';
+} from "@mui/material";
+import axios from "../../../api/axios";
+import { useAuth } from "../../../hooks/useAuth";
+import {
+  TASK_ENDPOINTS,
+  USER_ENDPOINTS,
+} from "../../../constants/apiEndpoints";
 
-const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId, taskToEdit }) => {
+const AddTaskModal = ({
+  open,
+  handleClose,
+  onTaskAdded,
+  onTaskUpdated,
+  projectId,
+  taskToEdit,
+}) => {
   const { user } = useAuth();
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [assignedTo, setAssignedTo] = useState('');
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [assignedTo, setAssignedTo] = useState("");
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -33,13 +43,11 @@ const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const response = await axios.get(
-          USER_ENDPOINTS.GET_ALL_USERS
-        );
+        const response = await axios.get(USER_ENDPOINTS.GET_ALL_USERS);
         setUsers(response.data.data);
       } catch (err) {
-        console.error('Error fetching users:', err);
-        setError('Failed to load users for assignment.');
+        console.error("Error fetching users:", err);
+        setError("Failed to load users for assignment.");
       }
     };
 
@@ -50,9 +58,9 @@ const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId
         setDescription(taskToEdit.description);
         setAssignedTo(taskToEdit.assignedTo._id);
       } else {
-        setTitle('');
-        setDescription('');
-        setAssignedTo('');
+        setTitle("");
+        setDescription("");
+        setAssignedTo("");
       }
       setError(null);
     }
@@ -60,7 +68,7 @@ const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId
 
   const handleSubmit = async () => {
     if (!title || !description || !assignedTo) {
-      setError('All fields are required.');
+      setError("All fields are required.");
       return;
     }
 
@@ -84,30 +92,36 @@ const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId
         if (response.data.success) {
           onTaskUpdated(response.data.result);
         } else {
-          setError(response.data.message || 'Failed to update task.');
+          setError(response.data.message || "Failed to update task.");
         }
       } else {
-        response = await axios.post(
-          TASK_ENDPOINTS.CREATE_TASK,
-          taskData
-        );
+        response = await axios.post(TASK_ENDPOINTS.CREATE_TASK, taskData);
         if (response.data.success) {
           onTaskAdded(response.data.result);
         } else {
-          setError(response.data.message || 'Failed to add task.');
+          setError(response.data.message || "Failed to add task.");
         }
       }
     } catch (err) {
-      setError(err.response?.data?.message || `An error occurred while ${isEditMode ? 'updating' : 'adding'} the task.`);
-      console.error(`Error ${isEditMode ? 'updating' : 'adding'} task:`, err);
+      setError(
+        err.response?.data?.message ||
+          `An error occurred while ${
+            isEditMode ? "updating" : "adding"
+          } the task.`
+      );
+      console.error(`Error ${isEditMode ? "updating" : "adding"} task:`, err);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} PaperProps={{ className: 'card-3d' }}>
-      <DialogTitle>{isEditMode ? 'Edit Task' : 'Add New Task'}</DialogTitle>
+    <Dialog
+      open={open}
+      onClose={handleClose}
+      PaperProps={{ className: "card-3d" }}
+    >
+      <DialogTitle>{isEditMode ? "Edit Task" : "Add New Task"}</DialogTitle>
       <DialogContent>
         {error && (
           <Alert severity="error" sx={{ mb: 2 }}>
@@ -126,7 +140,7 @@ const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             error={!!error && !title}
-            helperText={!!error && !title ? 'Task title is required' : ''}
+            helperText={!!error && !title ? "Task title is required" : ""}
           />
           <TextField
             margin="dense"
@@ -141,7 +155,9 @@ const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId
             onChange={(e) => setDescription(e.target.value)}
             sx={{ mt: 2 }}
             error={!!error && !description}
-            helperText={!!error && !description ? 'Description is required' : ''}
+            helperText={
+              !!error && !description ? "Description is required" : ""
+            }
           />
           <FormControl fullWidth margin="dense" sx={{ mt: 2 }}>
             <InputLabel id="assignedTo-label">Assigned To</InputLabel>
@@ -164,15 +180,40 @@ const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId
               )}
             </Select>
             {!!error && !assignedTo && (
-              <Typography color="error" variant="caption">Assigned To is required</Typography>
+              <Typography color="error" variant="caption">
+                Assigned To is required
+              </Typography>
             )}
           </FormControl>
         </Box>
       </DialogContent>
-      <DialogActions sx={{ borderTop: '1px solid rgba(255, 255, 255, 0.12)', p: '16px 24px' }}>
-        <Button onClick={handleClose} disabled={loading} variant="outlined" color="secondary">Cancel</Button>
-        <Button variant="contained" onClick={handleSubmit} disabled={loading} className="button-3d">
-          {loading ? <CircularProgress size={24} /> : (isEditMode ? 'Update Task' : 'Add Task')}
+      <DialogActions
+        sx={{
+          borderTop: "1px solid rgba(255, 255, 255, 0.12)",
+          p: "16px 24px",
+        }}
+      >
+        <Button
+          onClick={handleClose}
+          disabled={loading}
+          variant="outlined"
+          color="secondary"
+        >
+          Cancel
+        </Button>
+        <Button
+          variant="contained"
+          onClick={handleSubmit}
+          disabled={loading}
+          className="button-3d"
+        >
+          {loading ? (
+            <CircularProgress size={24} />
+          ) : isEditMode ? (
+            "Update Task"
+          ) : (
+            "Add Task"
+          )}
         </Button>
       </DialogActions>
     </Dialog>

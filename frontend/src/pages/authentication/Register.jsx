@@ -122,12 +122,26 @@ const Register = () => {
         alignItems: "center",
         justifyContent: "center",
         minHeight: "100vh",
-        bgcolor: 'background.default'
+        bgcolor: "background.default",
       }}
     >
-      <Box sx={{ position: 'absolute', top: 16, right: 16, display: 'flex', alignItems: 'center' }}>
-        <Typography sx={{ color: 'text.primary' }}>{mode === 'dark' ? 'Dark Mode' : 'Light Mode'}</Typography>
-        <Switch checked={mode === 'dark'} onChange={toggleTheme} color="primary" />
+      <Box
+        sx={{
+          position: "absolute",
+          top: 16,
+          right: 16,
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
+        <Typography sx={{ color: "text.primary" }}>
+          {mode === "dark" ? "Dark Mode" : "Light Mode"}
+        </Typography>
+        <Switch
+          checked={mode === "dark"}
+          onChange={toggleTheme}
+          color="primary"
+        />
       </Box>
       <Card
         elevation={0}

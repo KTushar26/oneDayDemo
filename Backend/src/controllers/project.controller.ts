@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import mongoose from "mongoose";
 import { Project, ProjectType } from "../models/project.model";
 import { Task } from "../models/task.model"; // Import Task model
 import checkRequiredFields from "../validators/checkRequiredFields";
@@ -45,17 +46,55 @@ const getProjects = async (req: Request, res: Response) => {
   try {
     const { userId } = req.params;
 
-    const assignedTasks = await Task.find({ assignedTo: userId, isDeleted: false }, 'projectId');
-    const assignedProjectIds = assignedTasks.map(task => task.projectId);
-
-    const projects = await Project.find({
+    const createdProjectIds = await Project.find({
+      createdBy: userId,
       isDeleted: false,
-      $or: [
-        { createdBy: userId },
-        { _id: { $in: assignedProjectIds } }
-      ]
-    })
-      .populate('createdBy', 'username'); 
+    }).distinct("_id");
+
+    const assignedProjectIds = await Task.find({
+      assignedTo: userId,
+      isDeleted: false,
+    }).distinct("projectId");
+
+    const projectIds = [
+      ...new Set([
+        ...createdProjectIds.map((id) => id.toString()),
+        ...assignedProjectIds.map((id) => id.toString()),
+      ]),
+    ];
+
+    const projects = await Project.aggregate([
+      {
+        $match: {
+          _id: {
+            $in: projectIds.map((id) => new mongoose.Types.ObjectId(id)),
+          },
+        },
+      },
+      {
+        $lookup: {
+          from: "tasks",
+          localField: "_id",
+          foreignField: "projectId",
+          as: "tasks",
+        },
+      },
+      {
+        $addFields: {
+          latestTaskDate: { $max: "$tasks.createdAt" },
+        },
+      },
+      { $sort: { latestTaskDate: -1 } },
+      {
+        $lookup: {
+          from: "users",
+          localField: "createdBy",
+          foreignField: "_id",
+          as: "createdBy",
+        },
+      },
+      { $unwind: "$createdBy" },
+    ]);
 
     return res.status(200).json({
       success: true,
@@ -74,8 +113,10 @@ const getProjects = async (req: Request, res: Response) => {
 const getProjectById = async (req: Request, res: Response) => {
   try {
     const { projectId } = req.params;
-    const project = await Project.findOne({ _id: projectId, isDeleted: false })
-      .populate('createdBy', 'username'); 
+    const project = await Project.findOne({
+      _id: projectId,
+      isDeleted: false,
+    }).populate("createdBy", "username");
 
     if (!project) {
       return res.status(404).json({

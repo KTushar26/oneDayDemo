@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Button,
   TextField,
@@ -10,15 +10,21 @@ import {
   Typography,
   CircularProgress,
   Alert,
-  } from '@mui/material';
-import axios from '../../../api/axios';
-import { useAuth } from '../../../hooks/useAuth';
-import { PROJECT_ENDPOINTS } from '../../../constants/apiEndpoints';
+} from "@mui/material";
+import axios from "../../../api/axios";
+import { useAuth } from "../../../hooks/useAuth";
+import { PROJECT_ENDPOINTS } from "../../../constants/apiEndpoints";
 
-const AddProjectModal = ({ open, handleClose, onProjectAdded, onProjectUpdated, projectToEdit }) => {
+const AddProjectModal = ({
+  open,
+  handleClose,
+  onProjectAdded,
+  onProjectUpdated,
+  projectToEdit,
+}) => {
   const { user } = useAuth();
-  const [projectName, setProjectName] = useState('');
-  const [description, setDescription] = useState('');
+  const [projectName, setProjectName] = useState("");
+  const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -29,15 +35,15 @@ const AddProjectModal = ({ open, handleClose, onProjectAdded, onProjectUpdated, 
       setProjectName(projectToEdit.projectName);
       setDescription(projectToEdit.description);
     } else {
-      setProjectName('');
-      setDescription('');
+      setProjectName("");
+      setDescription("");
     }
     setError(null);
   }, [projectToEdit, open]);
 
   const handleSubmit = async () => {
     if (!projectName || !description) {
-      setError('Project name and description are required.');
+      setError("Project name and description are required.");
       return;
     }
 
@@ -60,7 +66,7 @@ const AddProjectModal = ({ open, handleClose, onProjectAdded, onProjectUpdated, 
         if (response.data.success) {
           onProjectUpdated(response.data.result);
         } else {
-          setError(response.data.message || 'Failed to update project.');
+          setError(response.data.message || "Failed to update project.");
         }
       } else {
         response = await axios.post(
@@ -70,20 +76,34 @@ const AddProjectModal = ({ open, handleClose, onProjectAdded, onProjectUpdated, 
         if (response.data.success) {
           onProjectAdded(response.data.result);
         } else {
-          setError(response.data.message || 'Failed to add project.');
+          setError(response.data.message || "Failed to add project.");
         }
       }
     } catch (err) {
-      setError(err.response?.data?.message || `An error occurred while ${isEditMode ? 'updating' : 'adding'} the project.`);
-      console.error(`Error ${isEditMode ? 'updating' : 'adding'} project:`, err);
+      setError(
+        err.response?.data?.message ||
+          `An error occurred while ${
+            isEditMode ? "updating" : "adding"
+          } the project.`
+      );
+      console.error(
+        `Error ${isEditMode ? "updating" : "adding"} project:`,
+        err
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} PaperProps={{ className: 'card-3d' }}>
-      <DialogTitle>{isEditMode ? 'Edit Project' : 'Add New Project'}</DialogTitle>
+    <Dialog
+      open={open}
+      onClose={handleClose}
+      PaperProps={{ className: "card-3d" }}
+    >
+      <DialogTitle>
+        {isEditMode ? "Edit Project" : "Add New Project"}
+      </DialogTitle>
       <DialogContent>
         {error && (
           <Alert severity="error" sx={{ mb: 2 }}>
@@ -102,7 +122,9 @@ const AddProjectModal = ({ open, handleClose, onProjectAdded, onProjectUpdated, 
             value={projectName}
             onChange={(e) => setProjectName(e.target.value)}
             error={!!error && !projectName}
-            helperText={!!error && !projectName ? 'Project name is required' : ''}
+            helperText={
+              !!error && !projectName ? "Project name is required" : ""
+            }
           />
           <TextField
             margin="dense"
@@ -117,14 +139,39 @@ const AddProjectModal = ({ open, handleClose, onProjectAdded, onProjectUpdated, 
             onChange={(e) => setDescription(e.target.value)}
             sx={{ mt: 2 }}
             error={!!error && !description}
-            helperText={!!error && !description ? 'Description is required' : ''}
+            helperText={
+              !!error && !description ? "Description is required" : ""
+            }
           />
         </Box>
       </DialogContent>
-      <DialogActions sx={{ borderTop: '1px solid rgba(255, 255, 255, 0.12)', p: '16px 24px' }}>
-        <Button onClick={handleClose} disabled={loading} variant="outlined" color="secondary">Cancel</Button>
-        <Button variant="contained" onClick={handleSubmit} disabled={loading} className="button-3d">
-          {loading ? <CircularProgress size={24} /> : (isEditMode ? 'Update Project' : 'Add Project')}
+      <DialogActions
+        sx={{
+          borderTop: "1px solid rgba(255, 255, 255, 0.12)",
+          p: "16px 24px",
+        }}
+      >
+        <Button
+          onClick={handleClose}
+          disabled={loading}
+          variant="outlined"
+          color="secondary"
+        >
+          Cancel
+        </Button>
+        <Button
+          variant="contained"
+          onClick={handleSubmit}
+          disabled={loading}
+          className="button-3d"
+        >
+          {loading ? (
+            <CircularProgress size={24} />
+          ) : isEditMode ? (
+            "Update Project"
+          ) : (
+            "Add Project"
+          )}
         </Button>
       </DialogActions>
     </Dialog>

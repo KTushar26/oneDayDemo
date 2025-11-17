@@ -163,7 +163,7 @@ const Sidebar = ({
             maxHeight: "65dvh",
             overflowY: "auto",
             "&::-webkit-scrollbar": {
-              width: "8px",
+              width: "4px",
             },
             "&::-webkit-scrollbar-track": {
               backgroundColor: alpha(theme.palette.text.primary, 0.1),

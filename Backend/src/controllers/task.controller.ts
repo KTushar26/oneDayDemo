@@ -47,8 +47,9 @@ const getTasks = async (req: Request, res: Response) => {
   try {
     const { projectId } = req.params;
     const tasks = await Task.find({ projectId, isDeleted: false })
-      .populate('projectId', 'projectName') 
-      .populate('assignedTo', 'username'); 
+      .sort({ createdAt: -1 })
+      .populate("projectId", "projectName")
+      .populate("assignedTo", "username");
 
     return res.status(200).json({
       success: true,

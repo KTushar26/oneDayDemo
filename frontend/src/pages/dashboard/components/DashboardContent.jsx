@@ -1,7 +1,7 @@
-import React from 'react';
-import { Box } from '@mui/material';
-import ProjectTasks from './ProjectTasks';
-import DashboardWelcome from './DashboardWelcome';
+import React from "react";
+import { Box } from "@mui/material";
+import ProjectTasks from "./ProjectTasks";
+import DashboardWelcome from "./DashboardWelcome";
 
 const DashboardContent = ({
   currentView,
@@ -14,8 +14,8 @@ const DashboardContent = ({
   setSnackbarSeverity,
 }) => {
   return (
-    <Box component="main" sx={{ flexGrow: 1, transition: 'margin-left 0.3s' }}>
-      {currentView === 'projectTasks' && selectedProjectId ? (
+    <Box component="main" sx={{ flexGrow: 1, transition: "margin-left 0.3s" }}>
+      {currentView === "projectTasks" && selectedProjectId ? (
         <ProjectTasks
           projectId={selectedProjectId}
           handleOpenAddTaskModal={handleOpenAddTaskModal}
