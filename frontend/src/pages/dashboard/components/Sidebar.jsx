@@ -44,6 +44,7 @@ const Sidebar = ({
     <Drawer
       variant="permanent"
       open={true}
+      className="card-3d"
       sx={{
         width: drawerWidth,
         flexShrink: 0,
@@ -52,6 +53,8 @@ const Sidebar = ({
           boxSizing: "border-box",
           backgroundColor: theme.palette.background.sidebar,
           color: theme.palette.text.primary,
+          borderRight: `1px solid ${theme.palette.divider}`,
+          boxShadow: theme.shadows[10],
         },
       }}
     >
@@ -103,6 +106,7 @@ const Sidebar = ({
         <ListItem disablePadding sx={{ display: "block" }}>
           <ListItemButton
             onClick={onAddProjectClick}
+            className="button-3d"
             sx={{
               minHeight: 48,
               justifyContent: "initial",

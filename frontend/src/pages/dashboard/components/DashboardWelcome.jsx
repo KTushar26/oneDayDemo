@@ -9,11 +9,12 @@ const DashboardWelcome = () => {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        height: 'calc(100vh - 120px)', // Adjust height as needed
+        height: 'calc(100vh - 64px)', // Adjust height as needed
       }}
     >
       <Paper
-        elevation={3}
+        elevation={0}
+        className="card-3d"
         sx={{
           padding: 4,
           textAlign: 'center',

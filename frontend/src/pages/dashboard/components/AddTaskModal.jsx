@@ -106,7 +106,7 @@ const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId
   };
 
   return (
-    <Dialog open={open} onClose={handleClose}>
+    <Dialog open={open} onClose={handleClose} PaperProps={{ className: 'card-3d' }}>
       <DialogTitle>{isEditMode ? 'Edit Task' : 'Add New Task'}</DialogTitle>
       <DialogContent>
         {error && (
@@ -169,9 +169,9 @@ const AddTaskModal = ({ open, handleClose, onTaskAdded, onTaskUpdated, projectId
           </FormControl>
         </Box>
       </DialogContent>
-      <DialogActions>
+      <DialogActions sx={{ borderTop: '1px solid rgba(255, 255, 255, 0.12)', p: '16px 24px' }}>
         <Button onClick={handleClose} disabled={loading} variant="outlined" color="secondary">Cancel</Button>
-        <Button variant="contained" onClick={handleSubmit} disabled={loading}>
+        <Button variant="contained" onClick={handleSubmit} disabled={loading} className="button-3d">
           {loading ? <CircularProgress size={24} /> : (isEditMode ? 'Update Task' : 'Add Task')}
         </Button>
       </DialogActions>

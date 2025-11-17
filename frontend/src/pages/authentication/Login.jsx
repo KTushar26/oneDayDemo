@@ -11,12 +11,14 @@ import {
   InputAdornment,
   IconButton,
   CircularProgress,
+  Switch,
 } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 import { regexRules } from "../../utils/validators";
 import { loginUser } from "../../api/loginApi";
 import { useAuth } from "../../hooks/useAuth";
+import { useTheme } from "../../ThemeContext";
 
 const REQUIRED_FIELDS = [
   { key: "email", label: "Email Address" },
@@ -33,6 +35,7 @@ const Login = () => {
   const [snackbarMessage, setSnackbarMessage] = useState("");
   const [snackbarSeverity, setSnackbarSeverity] = useState("success");
   const [isPreparingData, setIsPreparingData] = useState(false);
+  const { mode, toggleTheme } = useTheme();
 
   const handleTogglePassword = () => setShowPassword((prev) => !prev);
 
@@ -105,14 +108,18 @@ const Login = () => {
   return (
     <Box
       sx={{
-        backgroundColor: "background.default",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        height: "100vh",
+        minHeight: "100vh",
         px: 2,
+        bgcolor: 'background.default'
       }}
     >
+      <Box sx={{ position: 'absolute', top: 16, right: 16, display: 'flex', alignItems: 'center' }}>
+        <Typography sx={{ color: 'text.primary' }}>{mode === 'dark' ? 'Dark Mode' : 'Light Mode'}</Typography>
+        <Switch checked={mode === 'dark'} onChange={toggleTheme} color="primary" />
+      </Box>
       <Card
         elevation={0}
         sx={{

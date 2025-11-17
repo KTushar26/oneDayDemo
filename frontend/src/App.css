@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+}
+
+.card-3d {
+  transition: transform 0.5s, box-shadow 0.5s;
+  transform-style: preserve-3d;
+}
+
+.card-3d:hover {
+  transform: translateZ(20px) rotateY(5deg);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+.button-3d {
+  transition: transform 0.3s, box-shadow 0.3s;
+  transform-style: preserve-3d;
+}
+
+.button-3d:hover {
+  transform: translateZ(10px);
+  box-shadow: 0 8px 25px 0 rgba(0, 123, 255, 0.6);
+}

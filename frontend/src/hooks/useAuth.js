@@ -1,6 +1,10 @@
-import { useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useContext } from 'react';
 
-export const useAuth = () => {
+const AuthContext = createContext();
+
+export const useAuth = () => useContext(AuthContext);
+
+export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -62,7 +66,7 @@ export const useAuth = () => {
     }));
   };
 
-  return {
+  const value = {
     user,
     isAuthenticated,
     loading,
@@ -70,4 +74,10 @@ export const useAuth = () => {
     logout,
     updateUser
   };
+
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
 };

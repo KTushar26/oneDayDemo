@@ -10,11 +10,13 @@ import {
   Typography,
   InputAdornment,
   IconButton,
+  Switch,
 } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { useNavigate, Link } from "react-router-dom";
 import { regexRules } from "../../utils/validators";
 import { registerUser } from "../../api/registerApi";
+import { useTheme } from "../../ThemeContext";
 
 const REQUIRED_FIELDS = [
   { key: "username", label: "Full Name" },
@@ -32,6 +34,7 @@ const Register = () => {
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
   const [snackbarSeverity, setSnackbarSeverity] = useState("success");
+  const { mode, toggleTheme } = useTheme();
 
   const handleTogglePassword = () => setShowPassword((prev) => !prev);
 
@@ -115,13 +118,17 @@ const Register = () => {
   return (
     <Box
       sx={{
-        backgroundColor: "background.default",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         minHeight: "100vh",
+        bgcolor: 'background.default'
       }}
     >
+      <Box sx={{ position: 'absolute', top: 16, right: 16, display: 'flex', alignItems: 'center' }}>
+        <Typography sx={{ color: 'text.primary' }}>{mode === 'dark' ? 'Dark Mode' : 'Light Mode'}</Typography>
+        <Switch checked={mode === 'dark'} onChange={toggleTheme} color="primary" />
+      </Box>
       <Card
         elevation={0}
         sx={{

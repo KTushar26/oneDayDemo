@@ -12,6 +12,7 @@ import {
   ListItemText,
   Snackbar,
   Alert,
+  Switch,
 } from "@mui/material";
 import AccountCircle from "@mui/icons-material/AccountCircle";
 import LogoutIcon from "@mui/icons-material/Logout";
@@ -24,6 +25,7 @@ import axios from "../../api/axios";
 import { useAuth } from "../../hooks/useAuth";
 import { PROJECT_ENDPOINTS } from "../../constants/apiEndpoints";
 import { useParams, useNavigate } from "react-router-dom";
+import { useTheme } from "../../ThemeContext";
 
 const drawerWidth = 240;
 
@@ -46,6 +48,7 @@ const Dashboard = () => {
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
   const [snackbarSeverity, setSnackbarSeverity] = useState("success");
+  const { mode, toggleTheme } = useTheme();
 
   const handleMenu = (event) => {
     setAnchorEl(event.currentTarget);
@@ -184,7 +187,7 @@ const Dashboard = () => {
   };
 
   return (
-    <Box sx={{ display: "flex" }}>
+    <Box sx={{ display: "flex", bgcolor: 'background.default', minHeight: '100vh' }}>
       <CssBaseline />
       <AppBar
         position="fixed"
@@ -193,13 +196,14 @@ const Dashboard = () => {
           zIndex: (theme) => theme.zIndex.drawer + 1,
           width: `calc(100% - ${drawerWidth}px)`,
           marginLeft: `${drawerWidth}px`,
-          backgroundColor: (theme) => theme.palette.background.sidebar,
         }}
       >
         <Toolbar>
-          <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1 }}>
+          <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1, color: 'text.primary' }}>
             Dashboard
           </Typography>
+          <Typography sx={{ color: 'text.primary' }}>{mode === 'dark' ? 'Dark Mode' : 'Light Mode'}</Typography>
+          <Switch checked={mode === 'dark'} onChange={toggleTheme} color="primary" />
           <div>
             <IconButton
               size="large"
@@ -207,9 +211,8 @@ const Dashboard = () => {
               aria-controls="menu-appbar"
               aria-haspopup="true"
               onClick={handleMenu}
-              color="inherit"
             >
-              <AccountCircle />
+              <AccountCircle sx={{ color: 'text.primary' }} />
             </IconButton>
             <Menu
               id="menu-appbar"

@@ -3,7 +3,7 @@ import { Box } from '@mui/material';
 
 function App() {
   return (
-    <Box>
+    <Box sx={{ minHeight: '100vh' }}>
       <AppRouter />
     </Box>
   );
